@@ -1,4 +1,4 @@
-# Workbench for Zephyr — VS Code Docker Image & Dev Container
+# Workbench for Zephyr - VS Code Docker Image & Dev Container
 
 A Docker image that ships the **official VS Code** with the **Workbench for Zephyr**
 extension and the Zephyr **host tools** pre-installed, plus a **Dev Container** so you
