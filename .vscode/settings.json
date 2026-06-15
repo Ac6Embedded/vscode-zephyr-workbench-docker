@@ -1,0 +1,4 @@
+{
+    "terminal.integrated.stickyScroll.enabled": false,
+    "dev.containers.mountWaylandSocket": false
+}

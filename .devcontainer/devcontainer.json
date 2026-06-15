@@ -1,0 +1,41 @@
+{
+  // Dev Container for Workbench for Zephyr.
+  //
+  // Connect to it from your LOCAL VS Code with the "Dev Containers" extension:
+  //   Command Palette -> "Dev Containers: Reopen in Container".
+  // VS Code injects its server into the container; the extensions listed below are
+  // installed into ~/.vscode-server, and they pick up the host tools that the image
+  // baked into ~/.zinstaller via the extension's default
+  //   "zephyr-workbench.pathToEnvScript": "${userHome}/.zinstaller/env.sh".
+  //
+  // This builds the same image used for CI, so the dev and CI environments match.
+  "name": "Zephyr Workbench",
+
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+
+  // Run as the non-root user created in the Dockerfile (home = /home/dev).
+  "remoteUser": "dev",
+
+  "customizations": {
+    "vscode": {
+      // Auto-installed into the VS Code server on first connect. The host tools are
+      // already baked into the image, so the extension is ready immediately.
+      "extensions": [
+        "Ac6.zephyr-workbench"
+      ],
+      "settings": {
+        // This is also the extension's built-in default; set explicitly to document
+        // the link between the image's baked-in host tools and the extension.
+        "zephyr-workbench.pathToEnvScript": "${userHome}/.zinstaller/env.sh"
+      }
+    }
+  }
+
+  // To flash / debug REAL hardware over USB from inside the container (Linux host
+  // only; USB passthrough is limited on Windows/macOS Docker Desktop), add:
+  //   "runArgs": ["--privileged"],
+  //   "mounts": ["source=/dev/bus/usb,target=/dev/bus/usb,type=bind"]
+}
