@@ -13,12 +13,12 @@ Everything is installed in VS Code's **standard locations** (no portable mode):
 | User data   | `~/.config/Code`        | default `code` user-data dir                     |
 | Host tools  | `~/.zinstaller`         | `install.sh` default base; holds `env.sh`        |
 
-There are **no** `VSCODE_DATA_DIR` / `VSCODE_EXTENSIONS_DIR` overrides — the extension
+There are **no** `VSCODE_DATA_DIR` / `VSCODE_EXTENSIONS_DIR` overrides, the extension
 locates the host tools automatically through its built-in default setting
 `zephyr-workbench.pathToEnvScript = "${userHome}/.zinstaller/env.sh"`.
 
 The Zephyr **SDK** and a Zephyr **source workspace** are intentionally *not* baked into
-the image — add those from the Workbench UI (or `west`) on first run.
+the image, add those from the Workbench UI (or `west`) on first run.
 
 ## What the image contains
 
