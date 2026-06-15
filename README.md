@@ -44,7 +44,7 @@ code --no-sandbox --install-extension Ac6.zephyr-workbench
 bash ~/.vscode/extensions/ac6.zephyr-workbench-*/scripts/hosttools/install.sh "$HOME"
 ```
 
-The installer provisions host tools only — it never installs the SDK or Zephyr sources —
+The installer provisions host tools only, it never installs the SDK or Zephyr sources,
 so `--skip-sdk` is unnecessary (and is not accepted by current versions).
 
 ## Build
@@ -72,14 +72,14 @@ This is the recommended way to access the environment from your local VS Code.
 3. Run **Dev Containers: Reopen in Container**.
    (First click in the bottom-left green corner → **Reopen in Container** also works.)
 
-VS Code builds the image from the `Dockerfile` (first time only — the host-tools install
+VS Code builds the image from the `Dockerfile` (first time only, the host-tools install
 takes a few minutes; later starts are cached), starts the container, and connects to a VS
 Code **server** it injects inside it. The `Ac6.zephyr-workbench` extension is installed
 into that server automatically and finds the baked-in host tools at `~/.zinstaller`.
 
 **Verify it worked**
 
-Open an integrated terminal (`` Ctrl+` ``) — you should see the `(.venv)` prompt — and run:
+Open an integrated terminal (`` Ctrl+` ``), you should see the `(.venv)` prompt, and run:
 
 ```bash
 west --version
@@ -95,7 +95,7 @@ To leave the container: Command Palette → **Dev Containers: Reopen Folder Loca
 - **`accessing specified distro mount service: stat /run/guest-services/distro-services/<distro>.sock: no such file or directory`**
   The image built, but `docker run` failed. On Windows, Dev Containers tries to bind-mount
   the WSLg Wayland socket (for Linux GUI apps) and Docker Desktop can't reach that WSL
-  distro's mount service. The dev-container flow is headless and doesn't need it — disable
+  distro's mount service. The dev-container flow is headless and doesn't need it, disable
   the mount in your **local** VS Code user settings, then reload the window and retry:
 
   ```json
